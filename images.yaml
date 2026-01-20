@@ -68,6 +68,11 @@ desktop-build-group: &desktop-build-group
       - *akmods-base
       - *akmods-nvidia-open
       - *arch-arm-x86
+  zfs:
+    !!merge <<:
+      - *akmods-base
+      - *akmods-zfs
+      - *arch-arm-x86
 
 server-build-group-only-x86: &server-build-group-only-x86
   nvidia-lts:
@@ -119,7 +124,8 @@ images:
   43:
     main:
       !!merge <<:
-        - *desktop-build-group-only-x86
+        - *desktop-build-group
+        - *server-build-group
     coreos-stable:
       !!merge <<:
         - *desktop-build-group

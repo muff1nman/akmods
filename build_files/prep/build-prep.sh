@@ -63,6 +63,14 @@ RPMS_TO_INSTALL+=(
     gcc-c++
     mock
     ruby-devel
+    jq
+    autoconf
+    automake
+    dkms
+    git
+    libtool
+    ncompress
+    python-cffi
 )
 
 if [[ ! -s "/tmp/certs/private_key.priv" ]]; then
@@ -88,7 +96,6 @@ if [[ "${KERNEL_FLAVOR}" =~ "centos" ]] || [[ "${KERNEL_FLAVOR}" =~ "coreos" ]] 
         automake
         dkms
         git
-        jq
         libtool
         ncompress
         python-cffi
