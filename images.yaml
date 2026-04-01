@@ -14,8 +14,8 @@ arch-only-x86: &arch-only-x86
     - x86_64
 
 akmods-base: &akmods-base
-  org: ublue-os
-  registry: ghcr.io
+  org: muff1nman
+  registry: quay.io
   repo: akmods
   transport: docker://
 
