@@ -78,21 +78,27 @@ if [[ "${DUAL_SIGN}" == "true" ]]; then
     RPMS_TO_INSTALL+=(rpmrebuild)
 fi
 
-# This is for ZFS more than CentOS|CoreOS
+# ZFS (and some other akmods) need autotools-style build deps. The original
+# upstream only installed these for centos/coreos/longterm flavors because zfs
+# isn't built on `main` upstream; install them unconditionally so zfs builds
+# work on the `main` kernel flavor too.
+RPMS_TO_INSTALL+=(
+    autoconf
+    automake
+    dkms
+    git
+    jq
+    libtool
+    ncompress
+    python-cffi
+)
+
+# Kernel build-tree signing keys are only required for the kernels whose
+# packages don't ship pre-installed signing key material.
 if [[ "${KERNEL_FLAVOR}" =~ "centos" ]] || [[ "${KERNEL_FLAVOR}" =~ "coreos" ]] || [[ "${KERNEL_FLAVOR}" =~ "longterm" ]]; then
     mkdir -p "$(dirname /lib/modules/"${KERNEL_VERSION}"/build/certs/signing_key.x509)"
     install -Dm644 /tmp/certs/public_key.der /lib/modules/"${KERNEL_VERSION}"/build/certs/signing_key.x509
     install -Dm644 /tmp/certs/private_key.priv /lib/modules/"${KERNEL_VERSION}"/build/certs/signing_key.pem
-    RPMS_TO_INSTALL+=(
-        autoconf
-        automake
-        dkms
-        git
-        jq
-        libtool
-        ncompress
-        python-cffi
-    )
 fi
 if [[ "${KERNEL_FLAVOR}" =~ "coreos" ]] || [[ "${KERNEL_FLAVOR}" =~ "longterm" ]]; then
     # this seems to be needed on longterm builds but is already present on CoreOS, too

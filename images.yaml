@@ -14,8 +14,8 @@ arch-only-x86: &arch-only-x86
     - x86_64
 
 akmods-base: &akmods-base
-  org: ublue-os
-  registry: ghcr.io
+  org: muff1nman
+  registry: quay.io
   repo: akmods
   transport: docker://
 
@@ -146,6 +146,11 @@ images:
     main:
       !!merge <<:
         - *desktop-build-group-only-x86
+      zfs:
+        !!merge <<:
+          - *akmods-base
+          - *akmods-zfs
+          - *arch-arm-x86
     ogc:
       !!merge <<:
         - *ogc-desktop-build-group-only-x86
@@ -164,6 +169,11 @@ images:
     main:
       !!merge <<:
         - *desktop-build-group-only-x86
+      zfs:
+        !!merge <<:
+          - *akmods-base
+          - *akmods-zfs
+          - *arch-arm-x86
     ogc:
       !!merge <<:
         - *ogc-desktop-build-group-only-x86
