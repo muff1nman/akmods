@@ -32,7 +32,9 @@ echo "ZFS_CONFIGURE_ARGS==$ZFS_CONFIGURE_ARGS"
 
 
 ### zfs specific build deps
-dnf install -y libtirpc-devel libblkid-devel libuuid-devel libudev-devel openssl-devel libaio-devel libattr-devel elfutils-libelf-devel python3-devel libffi-devel libcurl-devel ncompress python3-setuptools
+# build-prep.sh only installs the autotools-style deps for coreos/longterm
+dnf install -y libtirpc-devel libblkid-devel libuuid-devel libudev-devel openssl-devel libaio-devel libattr-devel elfutils-libelf-devel python3-devel libffi-devel libcurl-devel ncompress python3-setuptools \
+    autoconf automake dkms git jq libtool python-cffi
 
 
 ### BUILD zfs
